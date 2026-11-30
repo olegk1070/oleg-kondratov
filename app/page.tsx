@@ -3,32 +3,44 @@ import {
   Database, Download, Mail, MapPin, Phone, Server, Workflow
 } from "lucide-react";
 import type { CSSProperties } from "react";
+import "./orbit.css";
+import "./messengers.css";
+
+const CONTACTS = {
+  email: "olegkondratov@mail.ru",
+  phone: "+79527333416",
+  phoneLabel: "+7 (952) 733-34-16",
+  telegram: "https://t.me/o1egkondratov",
+  telegramHandle: "@o1egkondratov",
+  max: "https://max.ru/u/f9LHodD0cOI9-nyzMusH6G-aGGvcQ4a8vxlC5EaYJXLq0XIT-mpboJOAbzs",
+  maxHandle: "o1egkondratov"
+};
+
+function TelegramIcon({ size = 18 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z" />
+    </svg>
+  );
+}
+
+function MaxIcon({ size = 18 }: { size?: number }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src="https://maxicons.ru/icons/Max_logo.svg"
+      alt="MAX"
+      width={size}
+      height={size}
+      className="msgr-logo"
+    />
+  );
+}
 
 const projects = [
-  {
-    number: "01",
-    title: "Корпоративный электронный архив",
-    company: "Трубная Металлургическая Компания",
-    description: "Внедрение OpenText для общего центра обслуживания. Организация работы команды более 50 сотрудников, управление подрядчиками, поддержкой и бюджетом.",
-    result: "Базовый функционал запущен за 3 месяца",
-    tags: ["OpenText", "ECM", "SAP", "1С", "Интеграции"]
-  },
-  {
-    number: "02",
-    title: "Развитие ИТ-инфраструктуры завода",
-    company: "Синарский трубный завод",
-    description: "Стратегическое управление инфраструктурой: два ЦОД, около 2 000 компьютеров и производственное оборудование. Руководство командой из 25 сотрудников.",
-    result: "Резервный ЦОД, межсетевой экран и оптоволоконные линии",
-    tags: ["ИТ-инфраструктура", "ЦОД", "Сети", "ITIL"]
-  },
-  {
-    number: "03",
-    title: "Развитие ИТ-продуктов и АСУТП",
-    company: "Уральская горно-металлургическая компания",
-    description: "Формирование требований к ИТ-продуктам, управление планами и бюджетом проектов, координация проектировщиков, поставщиков оборудования и монтажных организаций.",
-    result: "Управление сроками, бюджетом и изменениями проекта",
-    tags: ["ИТ-продукты", "АСУТП", "Primavera", "Управление проектами"]
-  }
+  { number: "01", title: "Корпоративный электронный архив", company: "Трубная Металлургическая Компания", description: "Внедрение OpenText для общего центра обслуживания. Организация работы команды более 50 сотрудников, управление подрядчиками, поддержкой и бюджетом.", result: "Базовый функционал запущен за 3 месяца", tags: ["OpenText", "ECM", "SAP", "1С", "Интеграции"] },
+  { number: "02", title: "Развитие ИТ-инфраструктуры завода", company: "Синарский трубный завод", description: "Стратегическое управление инфраструктурой: два ЦОД, около 2 000 компьютеров и производственное оборудование. Руководство командой из 25 сотрудников.", result: "Резервный ЦОД, межсетевой экран и оптоволоконные линии", tags: ["ИТ-инфраструктура", "ЦОД", "Сети", "ITIL"] },
+  { number: "03", title: "Развитие ИТ-продуктов и АСУТП", company: "Уральская горно-металлургическая компания", description: "Формирование требований к ИТ-продуктам, управление планами и бюджетом проектов, координация проектировщиков, поставщиков оборудования и монтажных организаций.", result: "Управление сроками, бюджетом и изменениями проекта", tags: ["ИТ-продукты", "АСУТП", "Primavera", "Управление проектами"] }
 ];
 
 const experience = [
@@ -63,7 +75,13 @@ export default function Home() {
   return <main>
     <header className="site-header">
       <a className="brand" href="#top"><span className="brand-mark">ОК</span><span>ОЛЕГ КОНДРАТОВ</span></a>
-      <nav className="desktop-nav"><a href="#about">Обо мне</a><a href="#projects">Проекты</a><a href="#experience">Опыт</a><a href="#contacts">Контакты</a></nav>
+      <nav className="desktop-nav">
+        <a href="#about">Обо мне</a>
+        <a href="#projects">Проекты</a>
+        <a href="#experience">Опыт</a>
+        <a href="#skills">Компетенции</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
       <a className="header-contact" href="mailto:olegkondratov@mail.ru">Обсудить сотрудничество <ArrowUpRight size={16}/></a>
     </header>
 
@@ -77,14 +95,33 @@ export default function Home() {
           <div className="hero-actions"><a className="button button-primary" href="#contacts">Связаться со мной <ArrowUpRight size={17}/></a><a className="button button-ghost" href="/resume.pdf" download>Скачать резюме <Download size={17}/></a></div>
           <div className="hero-meta"><span><MapPin size={15}/> Екатеринбург · открыт к переезду и командировкам</span><span><BriefcaseBusiness size={15}/> Удалённый / гибридный формат</span></div>
         </div>
-        <div className="hero-visual">
+
+        <div className="hero-visual is-spinning">
           <div className="hero-stars" aria-hidden="true"/>
           <div className="visual-orbit orbit-one"/><div className="visual-orbit orbit-two"/>
+
           <div className="orbit-system outer-system" aria-label="Внешняя орбита: направления работы">
-            {outerDirections.map((direction, index) => <div className="orbit-track" style={{ "--angle": `${index * (720 / 7) - 90}deg` } as CSSProperties} key={direction}><div className="orbit-position"><div className="floating-card orbit-planet"><Cpu size={17} aria-hidden="true"/><span>{direction}</span></div></div></div>)}
+            <div className="orbit-rotor">
+              {outerDirections.map((direction, index) => (
+                <div className="orbit-track" style={{ "--angle": `${index * 90 - 135}deg` } as CSSProperties} key={direction}>
+                  <div className="orbit-position"><div className="orbit-counter">
+                    <div className="floating-card orbit-planet"><Cpu size={17} aria-hidden="true"/><span>{direction}</span></div>
+                  </div></div>
+                </div>
+              ))}
+            </div>
           </div>
+
           <div className="orbit-system inner-system" aria-label="Внутренняя орбита: направления работы">
-            {innerDirections.map((direction, index) => <div className="orbit-track" style={{ "--angle": `${index * (720 / 7) - 90 + 360 / 7}deg` } as CSSProperties} key={direction}><div className="orbit-position"><div className="floating-card orbit-planet"><Cpu size={17} aria-hidden="true"/><span>{direction}</span></div></div></div>)}
+            <div className="orbit-rotor">
+              {innerDirections.map((direction, index) => (
+                <div className="orbit-track" style={{ "--angle": `${[30, 150, -90][index]}deg` } as CSSProperties} key={direction}>
+                  <div className="orbit-position"><div className="orbit-counter">
+                    <div className="floating-card orbit-planet"><Cpu size={17} aria-hidden="true"/><span>{direction}</span></div>
+                  </div></div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
@@ -111,7 +148,6 @@ export default function Home() {
     <section className="section projects-section" id="projects">
       <Heading eyebrow="02 / ИЗБРАННЫЕ ПРОЕКТЫ" title="Практика, за которой стоят результаты." text="Направления, в которых я отвечал за организацию работ, управление командами и достижение проектных целей."/>
       <div className="project-list">{projects.map(p=><article className="project-card" key={p.number}><div className="project-number">{p.number}</div><div className="project-content"><span className="project-company">{p.company}</span><h3>{p.title}</h3><p>{p.description}</p><div className="project-result"><Check size={16}/><span>{p.result}</span></div><div className="tags">{p.tags.map(t=><span key={t}>{t}</span>)}</div></div><ArrowUpRight className="project-arrow" size={22}/></article>)}</div>
-      <p className="note">Описание проектов основано на информации резюме. Детали и количественные эффекты можно дополнить после согласования.</p>
     </section>
 
     <section className="section" id="experience">
@@ -126,7 +162,24 @@ export default function Home() {
 
     <section className="education-band"><div><span className="eyebrow">ОБРАЗОВАНИЕ И РАЗВИТИЕ</span><h3>Постоянное развитие управленческих практик.</h3></div><div className="education-items"><p><b>PMI PMBoK · Agile</b><span>Управление проектной деятельностью, 2019</span></p><p><b>ITIL</b><span>Управление ИТ-службой и сервисами, 2013–2018</span></p><p><b>Высшее образование</b><span>Рудненский индустриальный институт, 1992</span></p></div></section>
 
-    <section className="contact-section" id="contacts"><div className="contact-glow"/><div className="contact-inner"><span className="eyebrow">05 / КОНТАКТЫ</span><h2>Обсудим задачи,<br/><span>которые важно решить.</span></h2><p>Открыт к предложениям о позициях ИТ-директора, руководителя ИТ и руководителя крупных ИТ-проектов, а также к профессиональному сотрудничеству.</p><div className="contact-actions"><a className="button button-primary" href="mailto:olegkondratov@mail.ru"><Mail size={17}/> Написать на email <ArrowUpRight size={16}/></a><a className="button button-outline" href="tel:+79527333416"><Phone size={17}/> +7 (952) 733-34-16</a></div><div className="contact-foot"><span><MapPin size={15}/> Екатеринбург, Россия</span><a href="mailto:olegkondratov@mail.ru">olegkondratov@mail.ru <ArrowUpRight size={14}/></a></div></div></section>
+    <section className="contact-section" id="contacts">
+      <div className="contact-glow"/>
+      <div className="contact-inner">
+        <span className="eyebrow">05 / КОНТАКТЫ</span>
+        <h2>Обсудим задачи,<br/><span>которые важно решить.</span></h2>
+        <p>Открыт к предложениям о позициях ИТ-директора, руководителя ИТ и руководителя крупных ИТ-проектов, а также к профессиональному сотрудничеству. Быстрее всего отвечаю в Telegram и MAX.</p>
+        <div className="contact-actions">
+          <a className="button button-primary" href={`mailto:${CONTACTS.email}`}><Mail size={17}/> Напишите мне <ArrowUpRight size={16}/></a>
+          <a className="button button-outline" href={`tel:${CONTACTS.phone}`}><Phone size={17}/> {CONTACTS.phoneLabel}</a>
+          <a className="button button-outline button-msgr-tg" href={CONTACTS.telegram} target="_blank" rel="noopener noreferrer"><TelegramIcon size={17}/> Telegram <ArrowUpRight size={16}/></a>
+          <a className="button button-outline button-msgr-max" href={CONTACTS.max} target="_blank" rel="noopener noreferrer"><MaxIcon size={18}/> MAX <ArrowUpRight size={16}/></a>
+        </div>
+        <div className="contact-foot">
+          <span><MapPin size={15}/> Екатеринбург, Россия</span>
+          <a href={`mailto:${CONTACTS.email}`}>{CONTACTS.email} <ArrowUpRight size={14}/></a>
+        </div>
+      </div>
+    </section>
     <footer className="site-footer"><a className="brand" href="#top"><span className="brand-mark">ОК</span><span>ОЛЕГ КОНДРАТОВ</span></a><span>© {new Date().getFullYear()} · Персональный сайт</span><a href="#top">Наверх ↑</a></footer>
   </main>;
 }

@@ -1,0 +1,122 @@
+/* orbit.css — орбиты главной: две колонки, орбиты справа.
+   Скоуп .hero, чтобы не конфликтовать с .lab в app/lab/orbit-visual.css. */
+
+.hero .hero-visual {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  min-height: 520px;
+  justify-self: center;
+  overflow: visible;
+  --outer-r: 266px;
+  --inner-r: 99px;
+  --orbit-shift: -80px;          /* сдвиг вправо на 60px (≈10% от 560px) */
+  --spin: 120s;
+  transform: translateX(var(--orbit-shift));
+  z-index: 1;                    /* орбиты позади текста */
+}
+
+/* звёзды */
+.hero .hero-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .8;
+  background-image:
+    radial-gradient(1.6px 1.6px at 18% 22%, rgba(148,197,255,.85), transparent 60%),
+    radial-gradient(1.2px 1.2px at 72% 12%, rgba(34,211,238,.7), transparent 60%),
+    radial-gradient(1.4px 1.4px at 86% 46%, rgba(148,197,255,.6), transparent 60%),
+    radial-gradient(1.1px 1.1px at 30% 68%, rgba(245,158,11,.5), transparent 60%),
+    radial-gradient(1.5px 1.5px at 58% 88%, rgba(148,197,255,.7), transparent 60%),
+    radial-gradient(1.1px 1.1px at 8% 82%, rgba(34,211,238,.5), transparent 60%),
+    radial-gradient(1.3px 1.3px at 44% 38%, rgba(219,234,254,.45), transparent 60%);
+  animation: orbit-twinkle 6s ease-in-out infinite alternate;
+}
+.hero .hero-stars::before,
+.hero .hero-stars::after { content: none; }
+
+/* кольца */
+.hero .visual-orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid rgba(96,165,250,.16);
+  box-shadow: inset 0 0 70px rgba(37,99,235,.06);
+  pointer-events: none;
+}
+.hero .orbit-one { width: calc(var(--outer-r) * 2); height: calc(var(--outer-r) * 2); }
+.hero .orbit-two { width: calc(var(--inner-r) * 2); height: calc(var(--inner-r) * 2); border-color: rgba(34,211,238,.14); }
+
+/* карточки — z-index ниже текста */
+.hero .orbit-system { position: absolute; inset: 0; z-index: 1; }
+.hero .outer-system { --radius: var(--outer-r); }
+.hero .inner-system { --radius: var(--inner-r); }
+.hero .orbit-rotor { position: absolute; inset: 0; }
+.hero .orbit-track { position: absolute; inset: 0; }
+.hero .orbit-position {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(
+    calc(cos(var(--angle)) * var(--radius) - 50%),
+    calc(sin(var(--angle)) * var(--radius) - 50%)
+  );
+}
+.hero .orbit-counter { display: block; }
+
+.hero .floating-card.orbit-planet {
+  position: static;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  width: auto;
+  min-height: 0;
+  max-width: 230px;
+  border-radius: 12px;
+  border: 1px solid rgba(96,165,250,.28);
+  background: linear-gradient(160deg, rgba(13,27,46,.92), rgba(8,17,31,.92));
+  color: #dbeafe;
+  font-size: 13px;
+  line-height: 1.35;
+  text-align: left;
+  box-shadow: 0 10px 30px rgba(2,8,20,.55), 0 0 27px rgba(59,130,246,.21);
+  transform: scale(1);
+  transition: transform .25s cubic-bezier(.2,.7,.2,1), border-color .25s, box-shadow .25s;
+}
+.hero .orbit-planet span { color: #dbeafe; font-size: 13px; line-height: 1.35; }
+.hero .orbit-planet svg { color: #60a5fa; flex: none; width: 17px; height: 17px; }
+.hero .orbit-planet:hover {
+  transform: scale(1.05) translateY(-3px);
+  border-color: rgba(34,211,238,.55);
+}
+
+/* вращение */
+.hero .is-spinning .outer-system .orbit-rotor { animation: orbit-spin var(--spin) linear infinite; }
+.hero .is-spinning .inner-system .orbit-rotor { animation: orbit-spin calc(var(--spin) * 1.7) linear infinite reverse; }
+.hero .is-spinning .outer-system .orbit-counter { animation: orbit-spin var(--spin) linear infinite reverse; }
+.hero .is-spinning .inner-system .orbit-counter { animation: orbit-spin calc(var(--spin) * 1.7) linear infinite; }
+
+@keyframes orbit-spin { to { transform: rotate(360deg); } }
+@keyframes orbit-twinkle { from { opacity: .55; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .orbit-rotor, .hero .orbit-counter, .hero .hero-stars { animation: none; }
+}
+
+@media (max-width: 900px) {
+  .hero .hero-visual { --outer-r: 224px; --inner-r: 84px; --orbit-shift: -40px; min-height: 440px; }
+}
+
+@media (max-width: 520px) {
+  .hero .hero-visual { min-height: 0; display: grid; gap: 12px; transform: none; }
+  .hero .hero-stars, .hero .visual-orbit { display: none; }
+  .hero .orbit-system { position: static; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hero .orbit-rotor { position: static; display: contents; animation: none; }
+  .hero .orbit-track { position: static; }
+  .hero .orbit-position { position: static; transform: none; }
+  .hero .orbit-counter { animation: none; }
+  .hero .orbit-planet { max-width: none; width: 100%; }
+}

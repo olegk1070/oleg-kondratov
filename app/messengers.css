@@ -1,0 +1,198 @@
+/* messengers.css — кнопки Telegram и MAX + фиксированная шапка, reveal, тост, скроллбар */
+
+:root {
+  --tg: #2aabee;
+  --tg-deep: #1e88c7;
+  --max-a: #7a5cff;
+  --max-b: #3e7bfa;
+  --ink: #050b16;
+  --surface: #0d1b2e;
+  --line: rgba(96, 165, 250, .22);
+  --text-dim: #93b4d8;
+  --cyan: #22d3ee;
+  --ok: #34d399;
+  --header-bg: #0a1120;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 92px; scrollbar-color: #3b82f6 #081120; scrollbar-width: thin; }
+html::-webkit-scrollbar { width: 10px; }
+html::-webkit-scrollbar-track { background: #081120; }
+html::-webkit-scrollbar-thumb { border-radius: 6px; border: 2px solid #081120; background: linear-gradient(180deg, #3b82f6, #22d3ee); }
+html::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #60a5fa, #67e8f9); }
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(820px 480px at 10% -8%, rgba(37, 99, 235, .16), transparent 62%),
+    radial-gradient(680px 420px at 92% 12%, rgba(34, 211, 238, .09), transparent 60%),
+    radial-gradient(560px 360px at 68% 96%, rgba(122, 92, 255, .1), transparent 62%),
+    radial-gradient(420px 260px at 30% 60%, rgba(245, 158, 11, .05), transparent 60%);
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+}
+
+main { padding-top: 82px; }
+section[id] { scroll-margin-top: 92px; }
+
+/* фиксированная шапка: непрозрачная, фон на всё окно, контент в пределах --max */
+.site-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px max(28px, calc((100% - var(--max) + 56px) / 2));
+  background: var(--header-bg);
+  border-bottom: 1px solid rgba(96, 165, 250, .14);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, .4);
+}
+.site-header.is-scrolled { background: var(--header-bg); box-shadow: 0 12px 32px rgba(2, 8, 20, .5); }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: #e0f2fe; text-decoration: none; font-size: 13px; font-weight: 600; letter-spacing: .08em; }
+.brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(150deg, #2563eb, #22d3ee); color: #f0f9ff; font-size: 12px; letter-spacing: .04em; box-shadow: 0 6px 18px rgba(37, 99, 235, .35); }
+.desktop-nav { display: flex; gap: 4px; }
+.desktop-nav a { padding: 8px 12px; border-radius: 9px; color: var(--text-dim); text-decoration: none; font-size: 13px; transition: color .2s, background .2s; }
+.desktop-nav a:hover { color: #e0f2fe; background: rgba(59, 130, 246, .12); }
+.desktop-nav a[data-active="true"] { color: #f0f9ff; background: linear-gradient(160deg, rgba(34, 211, 238, .18), rgba(59, 130, 246, .16)); box-shadow: inset 0 0 0 1px rgba(34, 211, 238, .35); }
+.header-right { display: flex; align-items: center; gap: 12px; }
+.header-contact { display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px; border-radius: 10px; border: 1px solid var(--line); color: #bfdbfe; text-decoration: none; font-size: 12.5px; transition: border-color .2s, color .2s, transform .15s; }
+.header-contact:hover { border-color: rgba(34, 211, 238, .6); color: #f0f9ff; transform: translateY(-1px); }
+
+/* иконки мессенджеров (запас под шапку/футер) */
+.header-msgr, .footer-msgr { display: flex; gap: 8px; }
+.msgr-icon {
+  display: grid; place-items: center;
+  width: 38px; height: 38px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: rgba(13, 27, 46, .8);
+  color: var(--text-dim);
+  transition: color .2s, border-color .2s, box-shadow .2s, transform .15s;
+}
+.msgr-icon:hover { transform: translateY(-2px); }
+.msgr-icon-tg:hover { color: var(--tg); border-color: rgba(42, 171, 238, .65); box-shadow: 0 8px 20px rgba(42, 171, 238, .25); }
+.msgr-icon-max:hover { color: var(--max-a); border-color: rgba(122, 92, 255, .65); box-shadow: 0 8px 20px rgba(122, 92, 255, .28); }
+.msgr-icon:focus-visible, .msgr-chip:focus-visible, .desktop-nav a:focus-visible, .header-contact:focus-visible { outline: 2px solid rgba(34, 211, 238, .7); outline-offset: 3px; }
+
+/* логотип MAX (img) */
+.msgr-logo {
+  display: block;
+  flex: none;
+  border-radius: 22%;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
+/* чипы в hero (запас) */
+.hero-msgr { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.msgr-chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(13, 27, 46, .72);
+  color: #bfdbfe;
+  font-size: 12.5px;
+  text-decoration: none;
+  transition: transform .18s, border-color .2s, box-shadow .2s, color .2s;
+}
+.msgr-chip:hover { transform: translateY(-2px); color: #f0f9ff; }
+.msgr-chip-tg svg { color: var(--tg); }
+.msgr-chip-tg:hover { border-color: rgba(42, 171, 238, .65); box-shadow: 0 10px 24px rgba(42, 171, 238, .22); }
+.msgr-chip-max:hover { border-color: rgba(122, 92, 255, .65); box-shadow: 0 10px 24px rgba(122, 92, 255, .25); }
+
+/* контакты: 4 кнопки в один ряд */
+.contact-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+.contact-actions .button { white-space: nowrap; }
+
+/* Telegram / MAX — тот же стиль, что .button-outline, с фирменным hover */
+.button-msgr-tg svg:first-child { color: var(--tg); }
+.button-msgr-max:hover {
+  border-color: rgba(122, 92, 255, .65);
+  color: #f1edff;
+  box-shadow: 0 10px 24px rgba(122, 92, 255, .24);
+}
+.button-msgr-tg:hover {
+  border-color: rgba(42, 171, 238, .65);
+  color: #eaf6fe;
+  box-shadow: 0 10px 24px rgba(42, 171, 238, .22);
+}
+
+/* подвал контактов — растянут на всю ширину кнопок */
+.contact-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 22px;
+  width: 100%;
+  max-width: none;
+}
+
+/* тост копирования */
+.site-toast {
+  position: fixed;
+  left: 50%; bottom: 26px;
+  translate: -50% 0;
+  z-index: 60;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 11px 18px;
+  border-radius: 11px;
+  border: 1px solid rgba(52, 211, 153, .5);
+  background: rgba(6, 20, 16, .94);
+  color: #a7f3d0;
+  font-size: 13px;
+  box-shadow: 0 12px 32px rgba(2, 8, 20, .6);
+  animation: toast-in .25s cubic-bezier(.2, .7, .2, 1);
+}
+@keyframes toast-in { from { opacity: 0; transform: translateY(10px); } }
+
+/* reveal и параллакс */
+[data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.2, .7, .2, 1), transform .7s cubic-bezier(.2, .7, .2, 1); }
+[data-reveal].is-in { opacity: 1; transform: none; }
+.hero-visual { transform: translateY(var(--parallax, 0px)); will-change: transform; }
+
+@media (max-width: 1080px) {
+  .desktop-nav { display: none; }
+}
+@media (max-width: 900px) {
+  .contact-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .site-header { padding: 12px 16px; }
+  .header-contact span { display: none; }
+  .header-contact { padding: 9px 11px; }
+  main { padding-top: 66px; }
+  section[id] { scroll-margin-top: 78px; }
+  html { scroll-padding-top: 78px; }
+}
+@media (max-width: 520px) {
+  .contact-actions { grid-template-columns: 1fr; }
+  .contact-actions .button { white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .hero-visual { transform: none; }
+  .site-toast { animation: none; }
+}
