@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "Олег Кондратов — ИТ-руководитель / CIO / PM",
   description: "Олег Кондратов — ИТ-руководитель. Управление ИТ, цифровая трансформация, корпоративные системы и инфраструктура.",
     icons: {
-      icon: "/icon.svg",
+      icon: `${process.env.GITHUB_PAGES === "true" ? "/oleg-kondratov" : ""}/icon.svg`,
     },
   openGraph: {
     title: "Олег Кондратов — ИТ-руководитель / CIO / PM",
