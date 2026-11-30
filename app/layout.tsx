@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Олег Кондратов — ИТ-директор / CIO",
+  title: "Олег Кондратов — ИТ-руководитель / CIO / PM",
   description: "Олег Кондратов — ИТ-руководитель. Управление ИТ, цифровая трансформация, корпоративные системы и инфраструктура.",
-  metadataBase: new URL("https://paulislava.space"),
+    icons: {
+      icon: "/icon.svg",
+    },
   openGraph: {
-    title: "Олег Кондратов — ИТ-директор / CIO",
+    title: "Олег Кондратов — ИТ-руководитель / CIO / PM",
     description: "Технологии, команды и проекты — с фокусом на бизнес-результат.",
-    url: "https://paulislava.space",
     siteName: "Олег Кондратов",
     locale: "ru_RU",
     type: "website"

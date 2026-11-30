@@ -95,7 +95,6 @@ section[id] { scroll-margin-top: 92px; }
   flex: none;
   border-radius: 22%;
   object-fit: contain;
-  vertical-align: middle;
 }
 
 /* чипы в hero (запас) */
@@ -152,10 +151,13 @@ section[id] { scroll-margin-top: 92px; }
 /* тост копирования */
 .site-toast {
   position: fixed;
-  left: 50%; bottom: 26px;
-  translate: -50% 0;
-  z-index: 60;
-  display: inline-flex; align-items: center; gap: 8px;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   padding: 11px 18px;
   border-radius: 11px;
   border: 1px solid rgba(52, 211, 153, .5);
@@ -164,6 +166,7 @@ section[id] { scroll-margin-top: 92px; }
   font-size: 13px;
   box-shadow: 0 12px 32px rgba(2, 8, 20, .6);
   animation: toast-in .25s cubic-bezier(.2, .7, .2, 1);
+  pointer-events: none;
 }
 @keyframes toast-in { from { opacity: 0; transform: translateY(10px); } }
 
