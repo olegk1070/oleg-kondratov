@@ -111,12 +111,15 @@
 }
 
 @media (max-width: 520px) {
-  .hero .hero-visual { min-height: 0; display: grid; gap: 12px; transform: none; }
+  .hero .hero-grid .hero-visual { min-height: 0; display: grid; gap: 14px; margin-top: 24px; transform: none; }
   .hero .hero-stars, .hero .visual-orbit { display: none; }
   .hero .orbit-system { position: static; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .hero .orbit-rotor { position: static; display: contents; animation: none; }
+  .hero .inner-system { grid-template-columns: 1fr; }
+  .hero .hero-visual.is-spinning .orbit-rotor { position: static; display: contents; animation: none; transform: none; }
   .hero .orbit-track { position: static; }
   .hero .orbit-position { position: static; transform: none; }
-  .hero .orbit-counter { animation: none; }
-  .hero .orbit-planet { max-width: none; width: 100%; }
+  .hero .hero-visual.is-spinning .orbit-counter { animation: none; transform: none; }
+  .hero .floating-card.orbit-planet { max-width: none; width: 100%; min-height: 82px; padding: 11px; }
+  .hero .inner-system .floating-card.orbit-planet { min-height: 62px; }
+  .hero .orbit-planet span { font-size: 11px; overflow-wrap: anywhere; }
 }
