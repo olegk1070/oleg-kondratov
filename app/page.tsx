@@ -129,7 +129,7 @@ export default function Home() {
               <p className="hero-kicker">ИТ-РУКОВОДИТЕЛЬ · CIO · DIGITAL TRANSFORMATION</p>
               <h1>Технологии,<br/><span>которые работают</span><br/>на бизнес.</h1>
               <p className="hero-description">Я Олег Кондратов. Более 30 лет в информационных технологиях — от разработки и инфраструктуры до управления ИТ-проектами, командами и цифровыми изменениями на крупных предприятиях.</p>
-              <div className="hero-actions"><a className="button button-primary" href="#contacts">Связаться со мной <ArrowUpRight size={17}/></a><a className="button button-ghost" href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/resume.pdf`} download>Скачать резюме <Download size={17}/></a></div>
+              <div className="hero-actions"><a className="button button-primary" href="#contacts">Связаться со мной <ArrowUpRight size={17}/></a><a className="button button-ghost" href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/Кондратов_Олег_ИТ-директор.pdf`} download>Скачать резюме <Download size={17}/></a></div>
               <div className="hero-meta"><span><MapPin size={15}/> Екатеринбург · открыт к переезду и командировкам</span><span><BriefcaseBusiness size={15}/> Удалённый / гибридный формат</span></div>
             </div>
 
